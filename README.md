@@ -57,8 +57,9 @@ Built with **React + Vite + TypeScript + Tailwind CSS** (`client/`), **Node.js +
 From the repository root:
 
 ```bash
-npm --prefix server install
-npm --prefix client install
+cd server && npm install
+cd ../client && npm install
+cd ..
 ```
 
 ### 2. Configure environment variables
