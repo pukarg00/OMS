@@ -20,6 +20,15 @@ export function createApp() {
   );
   app.use(express.json({ limit: "100kb" }));
 
+  // Friendly root response so visiting port 5000 directly explains where the app lives
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      message: "Enquiry Manager API is running.",
+      health: "/api/health",
+      frontend: env.clientUrl,
+    });
+  });
+
   // Lightweight health endpoint for verifying server and DB connectivity
   app.get("/api/health", async (_req, res) => {
     try {
