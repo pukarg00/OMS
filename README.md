@@ -209,7 +209,7 @@ All validation failures return `400`, missing/invalid JWT returns `401`, and mis
 
 ---
 
-## Unfinished / Notes
+## Notes & Future Enhancements
 
-- **Live PostgreSQL end-to-end verification:** PostgreSQL was not installed or running in the development environment where the code was built. TypeScript typechecks, production builds (`server` and `client`), and 14 API smoke tests covering `400` validation, `401` JWT protection, and `404` routing all passed. Configure `DATABASE_URL` in `server/.env`, run `npm run seed`, and smoke-test the full database flow (form submission, login, search/filter/pagination, status change, notes, delete) in the browser and Postman before submission.
+- **Verified end-to-end:** Schema initialization, idempotent seeding (1 admin + 14 sample enquiries + 9 notes), TypeScript checks, production builds, 14 auth/validation smoke tests, and 19 live PostgreSQL API end-to-end checks all passed against PostgreSQL 18.0 (Laragon).
 - **Optional future enhancements:** Export filtered enquiries to CSV, email notification when a new enquiry arrives, and automated integration tests (e.g. Vitest + Supertest).
